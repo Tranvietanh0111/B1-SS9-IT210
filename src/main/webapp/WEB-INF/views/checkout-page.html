@@ -1,0 +1,46 @@
+<!DOCTYPE html>
+<html lang="vi" xmlns:th="http://www.thymeleaf.org">
+<head>
+  <meta charset="UTF-8">
+  <title>RikkeiMall - Thymeleaf Cart</title>
+  <style>
+    body { font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif; padding: 40px; background-color: #f0f2f5; }
+    .cart-container { max-width: 500px; background: white; padding: 25px; border-radius: 12px; shadow: 0 4px 6px rgba(0,0,0,0.1); margin: auto; }
+    .alert { padding: 15px; background-color: #e7f3ff; color: #0c5460; border-radius: 8px; margin-bottom: 20px; text-align: center; font-weight: bold; }
+    .item { display: flex; justify-content: space-between; align-items: center; padding: 12px 0; border-bottom: 1px solid #eee; }
+    button { background-color: #007bff; color: white; border: none; padding: 8px 16px; border-radius: 6px; cursor: pointer; transition: 0.3s; }
+    button:hover { background-color: #0056b3; }
+  </style>
+</head>
+<body>
+
+<div class="cart-container">
+  <h2>🛒 RikkeiMall Shopping</h2>
+
+  <div class="alert" th:text="${message}">
+    Thông báo mặc định (sẽ bị thay thế)
+  </div>
+
+  <div class="item">
+    <span>iPhone 15 Pro Max</span>
+    <form th:action="@{/add-to-cart}" method="post">
+      <input type="hidden" name="productId" value="IPHONE15">
+      <button type="submit">Thêm vào giỏ</button>
+    </form>
+  </div>
+
+  <div class="item">
+    <span>MacBook M3</span>
+    <form th:action="@{/add-to-cart}" method="post">
+      <input type="hidden" name="productId" value="MACBOOKM3">
+      <button type="submit">Thêm vào giỏ</button>
+    </form>
+  </div>
+
+  <div style="margin-top: 20px; text-align: center;">
+    <a th:href="@{/checkout}" style="color: #666; text-decoration: none; font-size: 0.9em;">🔄 Làm mới giỏ hàng</a>
+  </div>
+</div>
+
+</body>
+</html>
